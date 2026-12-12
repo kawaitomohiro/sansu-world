@@ -503,6 +503,7 @@ body.inquiz #backdrop::after{background:rgba(255,250,240,.38)}
 .stp{width:64px;height:64px;border-radius:50%;border:4px double var(--sc,#e8453c);color:var(--sc,#e8453c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;background:#fffdf6;transform:rotate(-8deg);position:relative;overflow:hidden}
 .stamppop .stp{--sc:#e8453c;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .stp.empty{border:2px dashed #d8cdb6;color:#c9bda4;transform:none;font-size:.85em;font-weight:700}
+.stp.rv small{font-size:.55em;line-height:1}.stp.rv b{font-size:.9em}
 .stp.gold{border-color:#d49b00;background:#fff3c4}.stp.gold img{height:34px;margin-bottom:-4px}.stp.gold b{font-size:.75em;color:#9a6b00}
 .stcard{background:#fffaf0;border-radius:20px;padding:12px;border:3px solid var(--sc)}.stcard .stt{font-weight:900;color:var(--sc);margin-bottom:8px}
 .stgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center}
@@ -1043,10 +1044,10 @@ var STAMP_COL = ['#e8453c', '#2f7de1', '#1a9e5c', '#a64bd6', '#f08c00', '#d6336c
 function stampOv() {
   var lo = low(S.grade || 1), d = Array.isArray(S.days) ? S.days : [], per = 20, pages = Math.max(1, Math.ceil((d.length + 1) / per)), pg = pages - 1;
   function draw() {
-    var h = '<button class="x" aria-label="とじる">×</button><h2>' + (lo ? 'スタンプちょう' : 'スタンプ帳') + '</h2><p>' + (lo ? 'もんだいを といた 日に 1つ。やすんでも きえないよ。' : '問題を 解いた日に 1つ。休んでも 消えない。') + '</p><div class="stcard" style="--sc:' + STAMP_COL[pg % STAMP_COL.length] + '"><div class="stt">' + (pg + 1) + (lo ? 'まいめ' : 'まいめ') + '</div><div class="stgrid">';
+    var h = '<button class="x" aria-label="とじる">×</button><h2>' + (lo ? 'スタンプちょう' : 'スタンプ帳') + '</h2><p>' + (lo ? 'もんだいを といた 日に 1つ。やすんでも きえないよ。ふっかつの すうじでも もどるよ。' : '問題を 解いた日に 1つ。休んでも 消えない。ふっかつの数字でも 戻る。') + '</p><div class="stcard" style="--sc:' + STAMP_COL[pg % STAMP_COL.length] + '"><div class="stt">' + (pg + 1) + (lo ? 'まいめ' : 'まいめ') + '</div><div class="stgrid">';
     for (var k = 0; k < per; k++) {
       var i = pg * per + k, day = d[i];
-      if (day) { var p = day.split('-'); h += '<span class="stp' + ((i + 1) % 10 === 0 ? ' gold' : '') + '">' + ((i + 1) % 10 === 0 ? '<img src="' + paSrc() + '" alt="">' : '') + '<b>' + p[1] + '/' + p[2] + '</b></span>'; }
+      if (day) { var p = day.split('-'), rv = day.charAt(0) === 'r'; h += '<span class="stp' + ((i + 1) % 10 === 0 ? ' gold' : '') + (rv ? ' rv' : '') + '">' + ((i + 1) % 10 === 0 ? '<img src="' + paSrc() + '" alt="">' : '') + '<b>' + (rv ? (i + 1) : p[1] + '/' + p[2]) + '</b>' + (rv ? '<small>ふっかつ</small>' : '') + '</span>'; }
       else h += '<span class="stp empty">' + (i + 1) + '</span>';
     }
     h += '</div></div><div class="acts" style="display:flex;gap:10px;justify-content:center;margin-top:10px">';
@@ -7459,6 +7460,9 @@ function fkMake() {
     for (i = 0; i < n; i++) { var c = prog(g, i); if (c >= 5) bits.push(1, 1); else if (c === 0) bits.push(1, 0); else { bits.push(0); put(bits, c - 1, 2); } }
   }
   if (S.pa) { bits.push(1); put(bits, S.pa.id - 1, 5); put(bits, paStartG(), 6); }
+  /* スタンプの 数（日付は 入れない）。前の 数字との ちがい：相棒が いなくても 印0を 書いてから 11けたの 数 */
+  var nd = Math.min(2047, (S.days || []).length);
+  if (nd) { if (!S.pa) bits.push(0); put(bits, nd, 11); }
   var out = fkMix(fkBitsToDec(bits)), m = fkSum(out);
   out.push(Math.floor(m / 100), Math.floor(m / 10) % 10, m % 10);
   return out.join('');
@@ -7489,13 +7493,14 @@ function fkRead(code) {
     if (psg >= 1 && psg <= 6) o.sg = psg;
     if (pid >= 1 && pid <= AIBOU.length) o.pa = { id: pid, name: paDef(pid)[1], best: 1, seen: {}, names: {} };
   }
+  if (!bad && pos < bits.length) { var nds = get(11); for (var k3 = 1; k3 <= nds; k3++) o.days.push('r' + k3); }
   if (bad || pos !== bits.length) return null;
   o.seen.meet = 1;
   return o;
 }
 function codeOv() {
   var c = fkMake(), lo = low(S.grade), show4 = c.replace(new RegExp('(\\d{4})(?=\\d)', 'g'), '$1 ');
-  openOv('<button class="x" aria-label="とじる">×</button><h2>' + (lo ? 'ふっかつの すうじ' : 'ふっかつの数字') + '</h2><p>' + (lo ? 'ほかの たんまつや、きろくが きえた ときに、この すうじを いれると つづきから できるよ。ノートに うつして おこう。' : '別の端末や、記録が消えたときに この数字を入れると、続きから始められる。ノートに写しておこう。') + '</p><div class="code" style="margin:14px 0">' + show4 + '</div><p style="font-size:.85em;color:#5d6a82">' + (lo ? 'クリアした みちと はねが のこるよ（ときなおしの しまは のこらないよ）。' : 'クリアしたコースと 羽が 残る（解き直しの島の 問題は 残らない）。') + '</p><div class="story"><div class="acts"><button class="btn sub" id="toIn">' + (lo ? 'すうじを いれる' : '数字を 入れる') + '</button></div></div>');
+  openOv('<button class="x" aria-label="とじる">×</button><h2>' + (lo ? 'ふっかつの すうじ' : 'ふっかつの数字') + '</h2><p>' + (lo ? 'ほかの たんまつや、きろくが きえた ときに、この すうじを いれると つづきから できるよ。ノートに うつして おこう。' : '別の端末や、記録が消えたときに この数字を入れると、続きから始められる。ノートに写しておこう。') + '</p><div class="code" style="margin:14px 0">' + show4 + '</div><p style="font-size:.85em;color:#5d6a82">' + (lo ? 'クリアした みちと はね、あいぼう、スタンプの かずが のこるよ（ときなおしの しまは のこらないよ）。' : 'クリアしたコースと 羽、相棒、スタンプの数が 残る（解き直しの島の 問題は 残らない）。') + '</p><div class="story"><div class="acts"><button class="btn sub" id="toIn">' + (lo ? 'すうじを いれる' : '数字を 入れる') + '</button></div></div>');
   $('#toIn').onclick = function () { closeOv(); restoreOv(); };
 }
 function restoreOv() {
@@ -7513,7 +7518,9 @@ function restoreOv() {
     var o = fkRead(v);
     if (!o) { $('#rcMsg').textContent = lo ? 'すうじが ちがうみたい。もう いちど たしかめてね。' : '数字が ちがうようだ。もう一度 確かめよう。'; var c = $('#rcCode'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return; }
     var has = feathers() || Object.keys(S.p).some(function (g) { return (S.p[g] || []).some(function (x) { return x; }); });
-    function apply() { var keep = S.retry, kpa = S.pa; S = o; S.retry = keep || [];
+    function apply() { var keep = S.retry, kpa = S.pa, kdays = S.days || []; S = o; S.retry = keep || [];
+      /* スタンプは 多い ほうを 残す（この 端末の 日付つきの スタンプを 消さない） */
+      if (kdays.length >= S.days.length) S.days = kdays;
       /* この 端末で 育てた ほかの 相棒の 記録・名前は 残す */
       if (!S.sg) S.sg = S.grade; if (kpa) { if (!S.pa) S.pa = kpa; else { var np = S.pa; S.pa = kpa; S.pa.id = np.id; S.pa.name = (kpa.names && kpa.names[np.id]) || np.name; } } if (S.pa) { S.pa.best = Math.max(S.pa.best || 1, calcStage()); paSeen(S.pa.id, true); } if (!S.grade) S.grade = 1; save(); document.removeEventListener('keydown', kd); ovClose = null; closeOv(); toast(low(S.grade) ? 'ふっかつ できたよ！' : 'ふっかつした！');
       /* 相棒が いなければ 選ぶ。名前は 数字に 入らないので、この 端末で 名前を つけ直す */
