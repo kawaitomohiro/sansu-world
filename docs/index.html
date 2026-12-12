@@ -917,7 +917,7 @@ function paPick(then, canBack) {
   var h = (canBack ? '<div class="pabar"><button class="pabtn sub" id="paBack">← もどる</button></div>' : '') + '<h1>' + (lo ? 'いっしょに たびを する あいぼうを えらぼう' : '旅の 相棒を 選ぼう') + '</h1><p class="lead">' + (lo ? 'コースを クリアすると、6かい しんかして、すがたが かわって いくよ。' : 'コースを クリアするほど、相棒は 6回 進化して 姿を 変えていく。') + (S.pa ? (lo ? ' かえても、いまの ' + st + 'だんめから つづくよ。' : ' 乗りかえても、今の ' + st + '段めから 続く。') : '') + '</p><div class="pagrid">';
   AIBOU.forEach(function (d) {
     var id = d[0];
-    h += '<button class="pacard' + (id === cur ? ' on' : '') + '" data-id="' + id + '"><span class="pic"><img src="' + paSrc(id, st) + '" alt="" loading="lazy">' + (st < PA_N ? '<img class="leg" src="' + paSrc(id, PA_N) + '" alt="" loading="lazy">' : '') + '</span><b>' + paNameOf(id) + '</b><small>' + paKind(id) + '</small><em>' + d[5] + '</em></button>';
+    h += '<button class="pacard' + (id === cur ? ' on' : '') + '" data-id="' + id + '"><span class="pic"><img src="' + paSrc(id, st) + '" alt="" loading="lazy">' + (st < PA_N ? '<img class="leg" src="' + paSrc(id, PA_N) + '" alt="" loading="lazy">' : '') + '</span><b>' + paNameOf(id) + '</b><small>' + paKind(id) + '</small></button>';
   });
   var o = paOpen(h + '</div>');
   if (canBack) o.querySelector('#paBack').onclick = function () { paClose(); };
