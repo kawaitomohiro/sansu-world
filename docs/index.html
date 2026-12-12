@@ -509,6 +509,39 @@ body.inquiz #backdrop::after{background:rgba(255,250,240,.38)}
 .stgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;justify-items:center}
 @media (max-width:520px){.stp{width:52px;height:52px;font-size:.85em}.stgrid{gap:6px}.stamppop em{font-size:.95em;padding:5px 12px}}
 @media (prefers-reduced-motion:reduce){[class*="wz"]{animation-duration:.01s!important}.stamppop{animation-duration:2.2s}}
+
+/* 島の 画面＝すごろくの 道（2026-12-13）*/
+.crow.stop,.crow.stop.lock,.crow.stop.now,.crow.stop[disabled]{background:none;box-shadow:none;min-height:0;padding:0;border-radius:0;opacity:1;width:74%}
+.crow.stop::after{content:none}.crow.stop .cn{flex:none;display:block;color:inherit;line-height:1.45}
+.crow.stop:active{transform:none}
+.sheet.islsheet{padding:0 0 18px;background:#fffaf0}
+.iban{height:150px;background:center 40%/cover;position:relative;border-radius:28px 28px 0 0}
+.iban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#fffaf0);border-radius:inherit}
+.irib{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,var(--acc),var(--acc2));color:#fff;font-weight:900;font-size:1.55em;padding:10px 30px;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.25),0 10px 20px rgba(0,0,0,.2);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
+.irib .no{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--acc2);display:flex;align-items:center;justify-content:center;font-size:.8em}
+.ilead{text-align:center;font-weight:700;margin:24px 16px 0;padding:0}
+.road{position:relative;padding:6px 22px 8px}
+.rpath{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.rpath path{fill:none;stroke:#e6d3a6;stroke-width:12px;stroke-linecap:round;stroke-dasharray:2 18;vector-effect:non-scaling-stroke}
+.stop{position:relative;display:flex;align-items:center;gap:14px;margin:16px 0;width:74%;background:none;border:none;padding:0;text-align:left;color:var(--ink);font:inherit}
+.stop.r{margin-left:auto;flex-direction:row-reverse;text-align:right}
+.stop.here{margin-top:92px}
+.stop .sw{position:relative;flex:none}
+.stop .stone{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8em;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.45),transparent 45%),var(--acc);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 var(--acc2),0 12px 18px rgba(0,0,0,.2)}
+.stop.done .stone{background:radial-gradient(circle at 35% 30%,#ffe27a,#f5a314 60%,#c97a00);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 6px 0 #a86400,0 12px 18px rgba(0,0,0,.2)}
+.stop.lock .stone{background:#e3dac8;color:#b4a88f;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 5px 0 #cbbf9f}
+.stop.now .stone{width:90px;height:90px;font-size:2.2em;animation:stpulse 1.6s ease-in-out infinite}
+.stop.last .stone{border-radius:22px;transform:rotate(45deg) scale(.9)}.stop.last .stone>span{transform:rotate(-45deg)}
+.stop .pa{position:absolute;left:50%;width:96px;margin-left:-48px;bottom:calc(100% - 8px);animation:hop 1.2s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25));z-index:2;pointer-events:none}
+.stop .lbl{flex:1;min-width:0;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 4px 0 #eadfc6;font-weight:900;font-size:1.1em;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.stop .lbl small{display:block;font-size:.72em;color:#8a7a5a;font-weight:700;margin-top:2px}
+.stop.lock{cursor:default}.stop.lock .lbl{background:#f4efe4;color:#a99d84;box-shadow:none}
+.stop.now .lbl{border:3px solid #ffc53d;box-shadow:0 5px 0 #e2b04a}
+.stop .go{display:inline-block;margin-top:8px;font-size:.95em;font-weight:900;padding:9px 26px;border-radius:999px;background:linear-gradient(180deg,#ffd45c,#f59f1c);color:#5a2c00;box-shadow:0 4px 0 #c26f08}
+.stop:not(.lock):hover .lbl{transform:translateY(-2px)}.stop:not(.lock):active .lbl{transform:translateY(2px)}
+@keyframes stpulse{50%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 var(--acc2),0 0 0 14px rgba(255,197,61,.4)}}
+@media (max-width:560px){.stop,.crow.stop,.crow.stop.lock,.crow.stop.now,.crow.stop[disabled]{width:94%;gap:10px}.stop .stone{width:60px;height:60px;font-size:1.5em}.stop.now .stone{width:72px;height:72px;font-size:1.8em}.stop .lbl{font-size:1em;padding:10px 12px}.stop .pa{width:78px;margin-left:-39px}.stop.here{margin-top:78px}.irib{font-size:1.25em;padding:8px 18px}.iban{height:120px}.road{padding:6px 12px 8px}}
+@media (prefers-reduced-motion:reduce){.stop .pa,.stop.now .stone{animation:none}}
 </style>
 </head>
 <body>
@@ -6922,13 +6955,17 @@ function flyTo(g, i, el) {
   })(t0);
 }
 function islandOv(g, i) {
-  var w = W[g - 1], isl = SW.G[g][i], c = prog(g, i), lo = low(g);
-  var h = '<button class="x" aria-label="とじる">×</button><div class="isltop"><span class="no">' + (i + 1) + '</span><h2>' + isl.name + '</h2></div><p>' + (lo ? '5つの みちを じゅんばんに すすもう。' : '5つの コースを 順に 進もう。') + '</p><div class="clist">';
+  /* 島の 画面＝すごろくの 道（2026-12-13 カワイさん 案A）。上に 世界の 絵、くねくね道に 石が 5つ、いまの 石に 相棒 */
+  var w = W[g - 1], isl = SW.G[g][i], c = prog(g, i), lo = low(g), n = isl.courses.length, all = c >= n;
+  var h = '<button class="x" aria-label="とじる">×</button><div class="iban" style="background-image:url(' + img('w' + g) + ')"><div class="irib"><span class="no">' + (i + 1) + '</span>' + isl.name + '</div></div>';
+  h += '<p class="ilead">' + (all ? (lo ? 'この しまは ひかって いるよ。すきな みちを もう いちど できるよ。' : 'この島には 光が ともった。好きな コースを もう一度 できる。') : (lo ? n + 'つの みちを じゅんばんに すすもう。' : n + 'つの コースを 順に 進もう。')) + '</p><div class="road"><svg class="rpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 6 C 70 10, 92 18, 80 26 S 18 40, 20 48 S 84 62, 80 70 S 26 86, 20 95"/></svg>';
   isl.courses.forEach(function (co, k) {
     var st = k < c ? 'done' : k === c ? 'now' : 'lock', mid = st === 'now' && S.at[g] && S.at[g][i + '_' + k];
-    h += '<button class="crow' + (st === 'lock' ? ' lock' : st === 'now' ? ' now' : '') + '" data-c="' + k + '"' + (st === 'lock' ? ' disabled' : '') + '><span class="st" style="background:' + (st === 'lock' ? '#d8cfbd' : st === 'done' ? '#f5a314' : w.accent) + '">' + (st === 'done' ? '★' : k + 1) + '</span><span class="cn">' + co.name + '</span>' + (st === 'lock' ? '' : '<span class="go' + (st === 'done' ? ' again' : '') + '">' + (st === 'done' ? (lo ? 'もう いちど' : 'もう一度') : mid ? (lo ? 'つづきから' : '続きから') : (lo ? 'はじめる' : '始める')) + '</span>') + '</button>';
+    var here = st === 'now' || (all && k === n - 1), last = k === n - 1;
+    var sub = st === 'done' ? (lo ? 'クリア！ もう いちど できるよ' : 'クリア！ もう一度 できる') : (last && st === 'lock' ? (lo ? 'ここまで いくと しまが ひかる' : 'ここまで 進むと 島に 光が ともる') : '');
+    h += '<button class="crow stop ' + st + (k % 2 ? ' r' : '') + (last ? ' last' : '') + (here ? ' here' : '') + '" data-c="' + k + '"' + (st === 'lock' ? ' disabled' : '') + '><span class="sw">' + (here ? '<img class="pa" src="' + paSrc() + '" alt="">' : '') + '<span class="stone"><span>' + (st === 'done' ? '★' : k + 1) + '</span></span></span><span class="lbl"><span class="cn">' + co.name + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + (st === 'now' ? '<span class="go">' + (mid ? (lo ? 'つづきから' : '続きから') : (lo ? 'はじめる' : '始める')) + '</span>' : '') + '</span></button>';
   });
-  openOv(h + '</div>');
+  openOv(h + '</div>', null, 'islsheet');
   $('#ov').querySelectorAll('.crow[data-c]').forEach(function (b) { b.onclick = function () { var k = Number(b.getAttribute('data-c')); closeOv(); startCourse(g, i, k); }; });
 }
 
