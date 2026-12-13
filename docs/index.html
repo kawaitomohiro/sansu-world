@@ -11892,9 +11892,8 @@ function hub() {
   $('#hub').innerHTML = h; show('hub');
   $('#hub').querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { openWorld(Number(b.getAttribute('data-w'))); }; });
   $('#toGo').onclick = function () {
-    openWorld(t); if (!SW.G[t]) return;
-    var at = -1; for (var z = 0; z < tot; z++) if (prog(t, z) < 5) { at = z; break; }
-    if (at >= 0) { visit(t, at); islandOv(t, at); }
+    /* 地図を 見せる（コースの 一らんは 島に 入った ときだけ 出す。2026-12-13 カワイさん）*/
+    openWorld(t);
   };
   if ($('#toRetry')) $('#toRetry').onclick = startRetry;
   if ($('#toRec')) $('#toRec').onclick = recordOv;
