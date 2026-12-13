@@ -763,8 +763,8 @@ body.inquiz #tools button{font-size:11px!important}body.fs3.inquiz #tools button
 }
 @media (max-width:640px){#world .wpa img{height:72px}}
 /* ===== ガチャと カード（2026-12-13）===== */
-.cn{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#ffd23f 38%,#e09a00 72%,#a86400);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.35);vertical-align:-.16em;position:relative;flex:none}
-.cn::after{content:"";position:absolute;inset:26%;border-radius:50%;border:2px solid rgba(160,90,0,.55)}
+.gcn{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c4,#ffd23f 38%,#e09a00 72%,#a86400);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.35);vertical-align:-.16em;position:relative;flex:none}
+.gcn::after{content:"";position:absolute;inset:26%;border-radius:50%;border:2px solid rgba(160,90,0,.55)}
 .gccoin{display:inline-flex;align-items:center;gap:6px;font-weight:900;background:rgba(255,253,240,.95);color:#6b4200;border-radius:999px;padding:4px 12px 4px 7px;box-shadow:0 3px 0 #d9a63a;white-space:nowrap}
 .gccoin.big{font-size:1.4em;padding:6px 18px 6px 10px}
 .gccoin.q{flex:none;font-size:.95em}
@@ -1666,7 +1666,7 @@ function gcEarn(n, el) {
   var q = $('#qcoinN'); if (q) q.textContent = G.coin;
   if (el) {
     var r = el.getBoundingClientRect(), f = document.createElement('div'); f.className = 'coinfly';
-    f.innerHTML = '<i class="cn"></i>＋' + n; f.style.left = Math.round(r.left + r.width / 2) + 'px'; f.style.top = Math.round(r.top) + 'px';
+    f.innerHTML = '<i class="gcn"></i>＋' + n; f.style.left = Math.round(r.left + r.width / 2) + 'px'; f.style.top = Math.round(r.top) + 'px';
     document.body.appendChild(f); setTimeout(function () { f.remove(); }, 1300);
   }
 }
@@ -1690,7 +1690,7 @@ function gcOnCorrect(it, solo) {
   if (fix) gcMission(2, null);
 }
 function gcOnCourse(gain) { if (gain) { gcEarn(5); gcMission(1, null); } }
-function gcCoinHtml(cls) { return '<span class="gccoin ' + (cls || '') + '"><i class="cn"></i><b id="' + (cls === 'q' ? 'qcoinN' : '') + '">' + gc().coin + '</b></span>'; }
+function gcCoinHtml(cls) { return '<span class="gccoin ' + (cls || '') + '"><i class="gcn"></i><b id="' + (cls === 'q' ? 'qcoinN' : '') + '">' + gc().coin + '</b></span>'; }
 
 /* ---------- カードの 見た目 ---------- */
 function gcArt(id) { var c = CARDS[id]; return 'cards/c' + c[0] + '_' + pad2(c[1]) + '.webp'; }
@@ -1745,7 +1745,7 @@ function gcHome(msg) {
   h += '<div class="gcbtns">';
   if (tk.rain.length) h += '<button class="gcbtn rain gcmain" data-t="rain">' + (lo ? 'にじの チケットで まわす' : 'にじの チケットで 回す') + '<small>' + (lo ? 'のこり ' : '残り ') + tk.rain.length + (lo ? 'まい' : 'まい') + '</small></button>';
   if (tk.gold.length) h += '<button class="gcbtn gold' + (tk.rain.length ? '' : ' gcmain') + '" data-t="gold">' + (lo ? 'きんの チケットで まわす' : '金の チケットで 回す') + '<small>' + (lo ? 'のこり ' : '残り ') + tk.gold.length + 'まい</small></button>';
-  h += '<button class="gcbtn coin' + (tk.rain.length || tk.gold.length ? '' : ' gcmain') + '" data-t="coin"' + (can ? '' : ' disabled') + '><span><i class="cn"></i>' + GC_COST + (lo ? 'まいで まわす' : 'まいで 回す') + '</span><small>' + (can ? (lo ? 'あと ' + Math.floor(G.coin / GC_COST) + 'かい まわせる' : 'あと ' + Math.floor(G.coin / GC_COST) + '回 回せる') : (lo ? 'あと ' + (GC_COST - G.coin) + 'まい あつめよう' : 'あと ' + (GC_COST - G.coin) + 'まい 集めよう')) + '</small></button>';
+  h += '<button class="gcbtn coin' + (tk.rain.length || tk.gold.length ? '' : ' gcmain') + '" data-t="coin"' + (can ? '' : ' disabled') + '><span><i class="gcn"></i>' + GC_COST + (lo ? 'まいで まわす' : 'まいで 回す') + '</span><small>' + (can ? (lo ? 'あと ' + Math.floor(G.coin / GC_COST) + 'かい まわせる' : 'あと ' + Math.floor(G.coin / GC_COST) + '回 回せる') : (lo ? 'あと ' + (GC_COST - G.coin) + 'まい あつめよう' : 'あと ' + (GC_COST - G.coin) + 'まい 集めよう')) + '</small></button>';
   h += '<button class="gcbtn sub" id="gcZ">' + (lo ? 'カード ずかん' : 'カード 図鑑') + '<small>' + gcOwned() + ' ／ ' + CARDS.length + '</small></button>';
   h += '</div>' + gcMissionHtml() + '</div></div>';
   h += '<p class="gcrate">' + (lo ? 'でかた：ノーマル　レア　スーパーレア　でんせつ（でんせつは とても めずらしい）。おなじ カード 3まいで キラキラに なる。' : '出かた：ノーマル・レア・スーパーレア・伝説（伝説はとても めずらしい）。同じカード 3まいで キラキラカードに なる。') + '</p></div>';
@@ -1756,7 +1756,7 @@ function gcHome(msg) {
 }
 function gcMissionHtml() {
   var G = gcDay(), lo = low(S.grade || 1), h = '<div class="gcms"><b>' + (lo ? 'きょうの ミッション' : '今日の ミッション') + '</b>';
-  GC_MS.forEach(function (m, k) { var d = G.mg[k]; h += '<span class="' + (d ? 'ok' : '') + '"><i>' + (d ? '✓' : '') + '</i>' + (lo ? m[1] : m[2]) + (d ? '' : '<em>' + Math.min(G.ms[k], m[0]) + '/' + m[0] + '</em>') + '<small><i class="cn"></i>5</small></span>'; });
+  GC_MS.forEach(function (m, k) { var d = G.mg[k]; h += '<span class="' + (d ? 'ok' : '') + '"><i>' + (d ? '✓' : '') + '</i>' + (lo ? m[1] : m[2]) + (d ? '' : '<em>' + Math.min(G.ms[k], m[0]) + '/' + m[0] + '</em>') + '<small><i class="gcn"></i>5</small></span>'; });
   return h + '</div>';
 }
 /* 回す：先に 結果を 決めて 保存してから 見せる（とちゅうで 閉じても カードは 消えない）*/
