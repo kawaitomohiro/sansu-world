@@ -12797,7 +12797,8 @@ function bkStart(g, startNode) {
 }
 function bkOn() { return $('#world').classList.contains('on') && !$('#ov').classList.contains('on') && !document.querySelector('.paov') && !!$('#world .bkmap'); }
 /* 相棒が 立つ 場所（島では 丸に かぶらないよう 右下に）*/
-function bkStand(id) { var p = bkXY(id), n = bkN(id); return n[0] === 'i' ? [p[0] + (BKM.tall ? 70 : 78), p[1] + (BKM.tall ? 40 : 52)] : [p[0], p[1] + 6]; }
+function bkStand(id) { var p = bkXY(id), n = bkN(id); if (n[0] === 'n') return [p[0] + (p[0] > bkBox()[0] / 2 ? -1 : 1) * (BKM.tall ? 70 : 92), p[1] + 22];   /* 住人を かくさない：地図の 内がわに 立つ */
+  return n[0] === 'i' ? [p[0] + (BKM.tall ? 70 : 78), p[1] + (BKM.tall ? 40 : 52)] : [p[0], p[1] + 6]; }
 function bkPlace() { var s = bkStand(BKM.cur); BKM.px = s[0]; BKM.py = s[1]; bkDraw(); }
 function bkDraw() { var pa = $('#world .wpa'); if (!pa) return; pa.setAttribute('style', bkPct(BKM.px, BKM.py)); }
 /* 自分で 動かして 画面の 外へ 出そうな ときだけ、そっと ついていく */
