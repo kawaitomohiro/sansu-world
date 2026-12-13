@@ -542,6 +542,43 @@ body.inquiz #backdrop::after{background:rgba(255,250,240,.38)}
 @keyframes stpulse{50%{box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 6px 0 var(--acc2),0 0 0 14px rgba(255,197,61,.4)}}
 @media (max-width:560px){.stop,.crow.stop,.crow.stop.lock,.crow.stop.now,.crow.stop[disabled]{width:94%;gap:10px}.stop .stone{width:60px;height:60px;font-size:1.5em}.stop.now .stone{width:72px;height:72px;font-size:1.8em}.stop .lbl{font-size:1em;padding:10px 12px}.stop .pa{width:78px;margin-left:-39px}.stop.here{margin-top:78px}.irib{font-size:1.25em;padding:8px 18px}.iban{height:120px}.road{padding:6px 12px 8px}}
 @media (prefers-reduced-motion:reduce){.stop .pa,.stop.now .stone{animation:none}}
+
+/* 港＝相棒と 今の世界が 主役（2026-12-13 案A）*/
+.hhero{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:22px;align-items:stretch;margin-top:6px}
+.hpa{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:8px 6px 4px;border-radius:28px;background:radial-gradient(ellipse at 50% 62%,rgba(255,248,214,.95),rgba(255,240,190,.5) 45%,transparent 70%)}
+.hsay{position:relative;background:#fffdf6;border-radius:20px;padding:12px 16px;margin:0 0 8px;font-weight:900;line-height:1.65;text-align:center;box-shadow:0 6px 16px rgba(20,30,70,.2)}
+.hsay::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-10px;border:10px solid transparent;border-top-color:#fffdf6;border-bottom:0}
+.hpaimg{height:220px;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(0,0,0,.3));animation:hop 2.4s ease-in-out infinite}
+.hnm{font-weight:900;color:#fff;background:rgba(30,40,80,.72);border-radius:999px;padding:4px 16px}
+.hcur{position:relative;border-radius:28px;overflow:hidden;background:#334 center/cover;min-height:320px;box-shadow:0 0 0 5px #ffc53d,0 0 0 9px rgba(255,255,255,.8),0 14px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#fff}
+.hcur::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,20,50,.78))}
+.hcur>*{position:relative}
+.hcur .tag{position:absolute;left:18px;top:18px;background:linear-gradient(180deg,#ffd45c,#f59f1c);color:#5a2c00;font-weight:900;border-radius:999px;padding:6px 16px;box-shadow:0 3px 0 #c26f08}
+.hcur .g{font-weight:900;text-shadow:0 2px 6px #0008}
+.hcur h2{font-size:clamp(28px,4.2vw,44px);margin:2px 0 10px;text-shadow:0 3px 8px #0008;line-height:1.2}
+.hcur .bar{display:block;height:16px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden;max-width:420px}
+.hcur .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffe27a,#f5a314);border-radius:inherit}
+.hcur small{display:block;font-weight:900;margin:6px 0 14px;text-shadow:0 2px 4px #0008}
+.hcur .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hgo{font-size:1.5em;font-weight:900;padding:14px 40px;border-radius:999px;background:linear-gradient(180deg,#ffd45c,#f59f1c);color:#5a2c00;box-shadow:0 6px 0 #c26f08,0 10px 20px rgba(0,0,0,.3);animation:gopulse 1.8s ease-in-out infinite}
+.hgo:active{transform:translateY(3px)}
+.hretry{font-size:1em;font-weight:900;padding:10px 20px;border-radius:999px;background:#fff;color:#c2410c;box-shadow:0 4px 0 #e0c9a6}
+@keyframes gopulse{50%{box-shadow:0 6px 0 #c26f08,0 0 0 10px rgba(255,212,92,.35),0 10px 20px rgba(0,0,0,.3)}}
+.hothers{margin-top:20px;background:rgba(255,253,246,.9);border-radius:24px;padding:14px 18px;box-shadow:0 8px 20px rgba(20,30,70,.15)}
+.hothers>b{display:block;font-size:.95em;margin-bottom:8px;color:#5a6680}
+.hws{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.hw{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;font-weight:900;color:var(--ink);padding:0}
+.hw .c{width:88px;height:88px;border-radius:50%;background:#334 center/cover;border:4px solid #fff;box-shadow:0 5px 0 #d7c7a5,0 8px 14px rgba(0,0,0,.2);position:relative}
+.hw.on .c{border-color:#ffc53d;box-shadow:0 0 0 4px rgba(255,197,61,.55),0 5px 0 #d7a53d}
+.hw:active .c{transform:translateY(3px)}
+.hw .hfe{position:absolute;right:-10px;top:-12px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.hw .gn{font-size:.95em}.hw .p{font-size:.75em;color:#8a7a5a}
+.hdock{display:flex;justify-content:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.hdock button{word-break:keep-all;line-height:1.3;display:flex;flex-direction:column;align-items:center;gap:4px;background:rgba(255,253,246,.95);border-radius:18px;padding:10px 14px 9px;font-weight:900;font-size:.9em;color:#5a3a06;min-width:110px;box-shadow:0 4px 0 #c99c45}
+.hdock button:active{transform:translateY(3px);box-shadow:0 1px 0 #c99c45}
+.hico{width:30px;height:30px;fill:none;stroke:#8a5a12;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.hhero{grid-template-columns:1fr}.hpaimg{height:150px}.hcur{min-height:250px;padding:16px 18px 18px}.hcur .tag{position:static;align-self:flex-start;margin-bottom:auto}.hcur .g{margin-top:14px}.hgo{font-size:1.25em;padding:12px 28px}.hws{grid-template-columns:repeat(3,1fr);row-gap:14px}.hw .c{width:74px;height:74px}.hdock button{min-width:0;flex:1 1 28%;font-size:.82em}}
+@media (prefers-reduced-motion:reduce){.hpaimg,.hgo{animation:none}}
 </style>
 </head>
 <body>
@@ -1124,10 +1161,10 @@ var STORY = {
   /* 港での ひとこと（羽の数・ようすで かえる） */
   hub: function (n, grade) {
     var low = grade <= 2;
-    if (n === 0) return low ? grade + 'ねんせいの 「' + W[grade - 1].name + '」を おして、たびを はじめよう！' : grade + '年生の「' + W[grade - 1].name + '」を 押して、旅を 始めよう。';
+    if (n === 0 && !totalStars()) return low ? '「はじめる」を おして、' + W[grade - 1].name + 'へ たびに でよう！' : '「始める」を 押して、' + W[grade - 1].name + 'へ 旅に 出よう。';
     if (n >= 6) return low ? 'はねが 6まい そろったね。たびの きろくを 見て みよう。' : '羽が 6まい そろった。旅の 記録を 見て みよう。';
     /* 次に 行く 世界を 言う（今の学年が まだなら そこ。終わっていたら まだの 世界） */
-    var t = grade; if (S.done[t]) { for (var k = 1; k <= 6; k++) if (!S.done[k]) { t = k; break; } }
+    var t = nextWorld();
     return low ? W[t - 1].name + 'へ いこう！ ひかりの はねは いま ' + n + 'まいだよ。' : W[t - 1].name + 'へ 行こう！ ひかりの 羽は いま ' + n + 'まい。';
   },
   /* コースを ぜんぶ 解いた ときの ひとこと */
@@ -6863,39 +6900,43 @@ function checkGradeUp(then) {
 }
 
 /* ---------- 港（6つの世界の入口）---------- */
+var HICO = { book: '<path d="M4 5c3-1.5 5-1.5 8 0v15c-3-1.5-5-1.5-8 0z"/><path d="M12 5c3-1.5 5-1.5 8 0v15c-3-1.5-5-1.5-8 0"/>', stamp: '<circle cx="12" cy="7" r="3.5"/><path d="M10 10.5v3H5v4h14v-4h-5v-3"/><path d="M5 21h14"/>', scroll: '<rect x="5" y="4" width="13" height="16" rx="2"/><path d="M8.5 9h6M8.5 13h6M8.5 17h3"/>', key: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>', grade: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>' };
+function hico(k) { return '<svg class="hico" viewBox="0 0 24 24" aria-hidden="true">' + HICO[k] + '</svg>'; }
+/* 次に 行く 世界（今の学年が まだなら そこ。終わっていたら 上の学年の まだの 世界、なければ 下の学年）*/
+function nextWorld() { var t = S.grade || 1, k; if (!S.done[t]) return t; for (k = t + 1; k <= 6; k++) if (!S.done[k]) return k; for (k = t - 1; k >= 1; k--) if (!S.done[k]) return k; return t; }
+function litCount(g) { var w = W[g - 1], n = 0; for (var i = 0; i < w.islands.length; i++) if (prog(g, i) >= 5) n++; return n; }
+/* ---------- 港（2026-12-13 カワイさん 案A：相棒と 今の世界が 主役。大きな「つづきから」1つ）---------- */
 function hub() {
   setBack(0);
-  var n = feathers(), g0 = S.grade || 1, lo = low(g0);
+  var n = feathers(), g0 = S.grade || 1, lo = low(g0), t = nextWorld(), tw = W[t - 1], tot = tw.islands.length, lit = litCount(t), started = totalStars() > 0;
   var h = '<div class="wrap"><div class="hubtop"><h1 class="logo">' + ruby('算数', 'さんすう') + 'ワールド</h1><div class="fbar" aria-label="ひかりの羽 ' + n + 'まい"><span class="lbl">' + (lo ? 'ひかりの はね' : 'ひかりの 羽') + '</span>';
   for (var g = 1; g <= 6; g++) h += feImg(g, 46, !S.done[g]);
-  h += '</div></div><div class="say"><div class="pabox">' + soraImg(soraStage()) + (S.pa ? heartsHtml() : '') + '</div><p>' + STORY.hub(n, g0) + '</p></div><div class="worlds">';
+  h += '</div></div><div class="hhero"><div class="hpa"><p class="hsay">' + STORY.hub(n, g0) + '</p>' + soraImg(soraStage(), 'hpaimg') + (S.pa ? heartsHtml() + '<span class="hnm">' + paName() + (lo ? '　' + paStage() + 'だんめ' : '　' + paStage() + '段め') + '</span>' : '') + '</div>';
+  h += '<div class="hcur" style="background-image:url(' + img('w' + t) + ')"><span class="tag">' + (t === g0 ? (lo ? 'いまの がくねん' : '今の 学年') : (lo ? 'つぎの せかい' : '次の 世界')) + '</span><span class="g">' + tw.sub + '</span><h2>' + tw.name + '</h2><span class="bar"><i style="width:' + Math.round(100 * lit / tot) + '%"></i></span><small>' + (lo ? 'ひかった しま ' + lit + ' ／ ' + tot : '光が ともった 島 ' + lit + ' ／ ' + tot) + '</small><span class="acts"><button class="hgo" id="toGo">' + (S.done[t] ? (lo ? 'もう いちど ▶' : 'もう一度 ▶') : started ? (lo ? 'つづきから ▶' : '続きから ▶') : (lo ? 'はじめる ▶' : '始める ▶')) + '</button>';
+  if (S.retry.length) h += '<button class="hretry" id="toRetry">' + (lo ? 'ときなおしの しま' : '解き直しの 島') + '（' + S.retry.length + '）</button>';
+  h += '</span></div></div><div class="hothers"><b>' + (lo ? 'ほかの せかい' : 'ほかの 世界') + '</b><div class="hws">';
   for (g = 1; g <= 6; g++) {
-    var w = W[g - 1], has = !!SW.G[g];
-    h += '<button class="wcard' + (g === S.grade ? ' cur' : '') + '" data-w="' + g + '" style="background-image:url(' + img('w' + g) + ')">';
-    if (g === S.grade) h += '<span class="now">' + (lo ? 'いまの がくねん' : '今の 学年') + '</span>';
-    else if (g < S.grade) h += '<span class="now mem">' + (lo ? 'おもいでの せかい' : '思い出の 世界') + '</span>';
-    if (S.done[g]) h += feImg(g, 64, false, 'wfe');
-    h += '<span class="in"><span class="g">' + w.sub + '</span><span class="n" style="display:block">' + w.name + '</span><span class="stars">';
-    for (var i = 0; i < w.islands.length; i++) h += '<i class="' + (prog(g, i) >= 5 ? 'on' : '') + '"></i>';
-    h += '</span>' + (has ? '' : '<span class="soon" style="display:block">' + (lo ? 'じゅんび ちゅう' : '準備中') + '</span>') + '</span></button>';
+    var w = W[g - 1], l = litCount(g);
+    h += '<button class="hw' + (g === t ? ' on' : '') + '" data-w="' + g + '"><span class="c" style="background-image:url(' + img('w' + g) + ')">' + (S.done[g] ? feImg(g, 40, false, 'hfe') : '') + '</span><span class="gn">' + w.sub + '</span><span class="p">' + (S.done[g] ? (lo ? 'ぜんぶ ひかった' : '全部 光った') : l ? l + ' ／ ' + w.islands.length : (lo ? 'これから' : 'これから')) + '</span></button>';
   }
-  h += '</div><div class="hubtools">';
-  if (S.retry.length) h += '<button class="btn go" id="toRetry">' + (lo ? 'ときなおしの しま' : '解き直しの 島') + '（' + S.retry.length + '）</button>';
-  if (n > 0) h += '<button class="btn sub" id="toRec">' + (lo ? 'たびの きろく' : '旅の 記録') + '</button>';
-  h += '<button class="btn sub" id="toPa">' + (lo ? 'あいぼう ずかん' : '相棒 図鑑') + '</button>';
-  h += '<button class="btn sub" id="toStamp">' + (lo ? 'スタンプちょう' : 'スタンプ帳') + '</button>';
-  h += '<button class="btn sub" id="toCode">' + (lo ? 'ふっかつの すうじ' : 'ふっかつの数字') + '</button>';
-  h += '<button class="btn sub" id="toGrade">' + (lo ? 'がくねんを かえる' : '学年を 変える') + '</button></div>';
+  h += '</div></div><div class="hdock"><button id="toPa">' + hico('book') + (lo ? 'あいぼう ずかん' : '相棒 図鑑') + '</button><button id="toStamp">' + hico('stamp') + (lo ? 'スタンプちょう' : 'スタンプ帳') + '</button>';
+  if (n > 0) h += '<button id="toRec">' + hico('scroll') + (lo ? 'たびの きろく' : '旅の 記録') + '</button>';
+  h += '<button id="toCode">' + hico('key') + (lo ? 'ふっかつの すうじ' : 'ふっかつの数字') + '</button><button id="toGrade">' + hico('grade') + (lo ? 'がくねんを かえる' : '学年を 変える') + '</button></div>';
   if (!saveOk) h += '<p class="warnline">この たんまつでは きろくが のこせません。ふっかつの すうじを メモして おこう。</p>';
   h += '</div>';
   $('#hub').innerHTML = h; show('hub');
   $('#hub').querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { openWorld(Number(b.getAttribute('data-w'))); }; });
+  $('#toGo').onclick = function () {
+    openWorld(t); if (!SW.G[t]) return;
+    var at = -1; for (var z = 0; z < tot; z++) if (prog(t, z) < 5) { at = z; break; }
+    if (at >= 0) { visit(t, at); islandOv(t, at); }
+  };
   if ($('#toRetry')) $('#toRetry').onclick = startRetry;
   if ($('#toRec')) $('#toRec').onclick = recordOv;
   $('#toCode').onclick = codeOv;
   $('#toPa').onclick = paZukan;
   $('#toStamp').onclick = stampOv;
-  var sy = $('#hub .say img'); if (sy) { sy.style.cursor = 'pointer'; sy.onclick = function () { if (S.pa) wazaTap(sy); else paZukan(); }; }
+  var sy = $('#hub .hpaimg'); if (sy) { sy.style.cursor = 'pointer'; sy.onclick = function () { if (S.pa) wazaTap(sy); else paZukan(); }; }
   $('#toGrade').onclick = gradeOv;
 }
 function gradeOv() {
