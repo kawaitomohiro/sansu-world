@@ -726,6 +726,16 @@ body.inquiz #tools button{font-size:11px!important}body.fs3.inquiz #tools button
 .qband .where{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:560px){.scene .s-fe{right:2%;height:72%;top:4%}.scene:has(.s-fe) .s-sora{left:40%}}
 .hpa .hearts i{width:22px;height:20px}
+
+/* 地図：道を 引かない・番号を 雲の 上に（2026-12-13）*/
+.wroad{display:none}
+.wmap:not(.tall){height:clamp(680px,78vh,780px)}
+.wis .no{z-index:3}
+.wis{width:max-content}.wis .nm{width:max-content}
+.wpa{width:78px;margin-left:6px;margin-top:-104px}
+.wfree{display:flex;align-items:center;gap:10px}
+@media (max-width:640px){.wprog{flex-wrap:wrap;justify-content:center;row-gap:4px;border-radius:18px}.wprog>span:not(.cst){white-space:nowrap}}.wfree img{height:46px;flex:none}
+@media (max-width:640px){.wpa{width:60px;margin-left:2px;margin-top:-88px}.wfree{font-size:.92em}}
 </style>
 </head>
 <body>
@@ -7101,33 +7111,49 @@ function gradeOv() {
 /* ---------- 世界（地図）---------- */
 var curG = 1;
 /* 世界の 地図（2026-12-13 カワイさん 案A）：大きな 地図に 島を 道で つなぐ。今の 島に 相棒。下の 一覧は なくした */
+/* 島の 置き場所：道で つながない。順番に たどる 形に 見せない（2026-12-12 カワイさん「どの島にも入れるから」）。
+   PC は 3段に 散らす、スマホは 2列に 散らす。少しずつ ずらして 浮き島に 見せる */
 function wPos(n, tall) {
-  var P = [];
-  for (var i = 0; i < n; i++) {
-    if (tall) P.push([i % 2 ? 72 : 28, 100 * (170 + i * 130) / (n * 130 + 200)]);
-    else P.push([8 + 84 * i / (n - 1), (i % 2 ? 30 : 70) + (i % 4 === 1 ? -4 : i % 4 === 2 ? 4 : 0)]);
+  var P = [], i, r, j;
+  var jx = function (i) { return ((i * 37) % 7 - 3) * (tall ? 1.4 : 1.1); }, jy = function (i) { return ((i * 53) % 5 - 2) * (tall ? 5 : 0.8); };
+  if (tall) {
+    var H = wMapH(n);
+    for (i = 0; i < n; i++) { r = Math.floor(i / 2); P.push([(i % 2 ? 75 : 25) + jx(i) * 0.6, 100 * (112 + r * 198 + jy(i) + (i % 2 ? 34 : 0)) / H]); }
+    return P;
   }
+  var rows = n <= 9 ? [Math.ceil(n / 3), Math.ceil((n - Math.ceil(n / 3)) / 2)] : [4, 3];
+  rows.push(n - rows[0] - rows[1]);
+  var ys = [20, 50, 78], k = 0;
+  for (r = 0; r < 3; r++) for (j = 0; j < rows[r]; j++) { P.push([10 + 80 * (j + 0.5) / rows[r] + (r === 1 ? 6 : r === 2 ? -9 : 0) + jx(k), ys[r] + jy(k)]); k++; }
   return P;
 }
+function wMapH(n) { return Math.ceil(n / 2) * 198 + 110; }
 function openWorld(g) {
   flying = false;
   curG = g; var w = W[g - 1], data = SW.G[g], lo = low(g);
   if (!data) { toast(lo ? 'この せかいは じゅんび ちゅうだよ' : 'この世界は 準備中です'); hub(); return; }
   setBack(g);
   var n = w.islands.length, counts = w.islands.map(function (x, i) { return prog(g, i); }), lit = counts.filter(function (c) { return c >= 5; }).length;
-  var at = -1; for (var z = 0; z < n; z++) if (counts[z] < 5) { at = z; break; }
-  var tall = window.innerWidth < 640, P = wPos(n, tall), pi = at >= 0 ? at : n - 1;
+  /* 「今」は 番号の 順では なく、この前 行った 島（まだ 光って いなければ つづきから）*/
+  var last = S.last && typeof S.last[g] === 'number' && S.last[g] < n ? S.last[g] : -1, at = last >= 0 && counts[last] < 5 ? last : -1;
+  var tall = window.innerWidth < 640, P = wPos(n, tall), pi = last;
   var h = '<div class="wrap"><div class="wbar"><button class="btn sub" id="wBack">' + (lo ? '← みなと' : '← 港') + '</button><div class="ttl"><small>' + w.sub + '</small><h1>' + w.name + '</h1></div>';
   h += '<div class="wprog">' + (S.done[g] ? feImg(g, 34, false) : '') + '<span>' + (lo ? 'ひかりの はねの せいざ ' : 'ひかりの羽の 星座 ') + lit + ' ／ ' + n + '</span><span class="cst">' + counts.map(function (c) { return '<i class="' + (c >= 5 ? 'on' : '') + '"></i>'; }).join('') + '</span></div></div>';
-  h += '<div class="wmap' + (tall ? ' tall' : '') + '" style="background-image:url(' + img('w' + g) + ')' + (tall ? ';height:' + (n * 130 + 200) + 'px' : '') + '"><svg class="wroad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M' + P.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L') + '"/></svg>';
+  h += '<div class="wmap' + (tall ? ' tall' : '') + '" style="background-image:url(' + img('w' + g) + ')' + (tall ? ';height:' + wMapH(n) + 'px' : '') + '">';
   w.islands.forEach(function (nm, i) {
     var c = counts[i], seen = c > 0 || (S.fog && S.fog[g + '-' + i]), st = c >= 5 ? 'lit' : i === at ? 'now' : seen ? 'seen' : 'fog';
     h += '<button class="wis ' + st + '" data-isl="' + i + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%" aria-label="' + (i + 1) + ' ' + nm + '"><span class="disc"><svg viewBox="-36 -46 72 66" aria-hidden="true">' + iconArt(g, i, 0, 0) + '</svg><span class="no">' + (c >= 5 ? '★' : i + 1) + '</span>' + (st === 'fog' ? '<span class="fogc">?</span>' : '') + '</span><span class="nm">' + nm + '</span><span class="st5">';
     for (var k = 0; k < 5; k++) h += '<i class="' + (k < c ? 'on' : '') + '"></i>';
     h += '</span></button>';
   });
-  h += '<img class="wpa" src="' + paSrc() + '" alt="' + paName() + '" style="left:' + P[pi][0] + '%;top:' + P[pi][1] + '%">';
-  h += '</div><div class="wgo">' + (at >= 0 ? '<button class="hgo" id="wGo">' + (at + 1) + ' ' + w.islands[at] + (lo ? 'へ いく ▶' : 'へ 行く ▶') + '</button>' : '<p class="wall">' + (lo ? 'ぜんぶの しまが ひかったよ！ すきな しまを もう いちど できるよ。' : '全部の 島に 光が ともった！ 好きな 島を もう一度 できる。') + '</p><button class="hgo" id="toHub2">' + (lo ? 'みなとへ' : '港へ') + '</button>') + '</div></div>';
+  if (pi >= 0) h += '<img class="wpa" src="' + paSrc() + '" alt="' + paName() + '" style="left:' + P[pi][0] + '%;top:' + P[pi][1] + '%">';
+  h += '</div><div class="wgo">';
+  if (lit >= n) h += '<p class="wall">' + (lo ? 'ぜんぶの しまが ひかったよ！ すきな しまを もう いちど できるよ。' : '全部の 島に 光が ともった！ 好きな 島を もう一度 できる。') + '</p><button class="hgo" id="toHub2">' + (lo ? 'みなとへ' : '港へ') + '</button>';
+  else {
+    h += '<p class="wall wfree"><img src="' + paSrc() + '" alt="">' + (lo ? 'いきたい しまを えらぼう。どの しまからでも いけるよ。' : '行きたい 島を 選ぼう。どの 島からでも 行ける。') + '</p>';
+    if (at >= 0) h += '<button class="hgo" id="wGo">' + (lo ? '「' + w.islands[at] + '」の つづきへ ▶' : '「' + w.islands[at] + '」の 続きへ ▶') + '</button>';
+  }
+  h += '</div></div>';
   $('#world').innerHTML = h; show('world');
   $('#wBack').onclick = hub;
   if ($('#toHub2')) $('#toHub2').onclick = hub;
