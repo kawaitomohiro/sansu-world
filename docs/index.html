@@ -742,9 +742,8 @@ body.inquiz #tools button{font-size:11px!important}body.fs3.inquiz #tools button
 #world .wpa.fly{transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1)}
 #world .wpa img{display:block;height:100px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));animation:hop2 2.2s ease-in-out infinite}
 #world .wpa.walk img{animation:wwalk .32s ease-in-out infinite}
-#world .wpa.lf img{transform:scaleX(-1)}#world .wpa.lf.walk img{animation-name:wwalkl}
+#world .wpa.lf img{scale:-1 1}
 @keyframes wwalk{50%{transform:translateY(-7px) rotate(4deg)}}
-@keyframes wwalkl{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-7px) rotate(4deg)}}
 #world .wpa::after{content:"";position:absolute;left:50%;bottom:-4px;width:56px;height:12px;margin-left:-28px;border-radius:50%;background:rgba(0,0,0,.25);z-index:-1}
 .wbub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;background:#fffdf6;border:3px solid #ffc53d;border-radius:14px;padding:3px 10px;font-weight:900;font-size:.85em;color:var(--ink);transition:.2s;box-shadow:0 4px 10px rgba(0,0,0,.2)}
 .wbub.on{opacity:1;transform:translateX(-50%) scale(1)}
