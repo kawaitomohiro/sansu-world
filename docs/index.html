@@ -729,13 +729,40 @@ body.inquiz #tools button{font-size:11px!important}body.fs3.inquiz #tools button
 
 /* 地図：道を 引かない・番号を 雲の 上に（2026-12-13）*/
 .wroad{display:none}
-.wmap:not(.tall){height:clamp(680px,78vh,780px)}
+.wmap:not(.tall){height:clamp(680px,78vh,780px)}body.fs2 .wmap:not(.tall){height:800px}body.fs3 .wmap:not(.tall){height:900px}
 .wis .no{z-index:3}
 .wis{width:max-content}.wis .nm{width:max-content}
 .wpa{width:78px;margin-left:6px;margin-top:-104px}
 .wfree{display:flex;align-items:center;gap:10px}
 @media (max-width:640px){.wprog{flex-wrap:wrap;justify-content:center;row-gap:4px;border-radius:18px}.wprog>span:not(.cst){white-space:nowrap}}.wfree img{height:46px;flex:none}
 @media (max-width:640px){.wpa{width:60px;margin-left:2px;margin-top:-88px}.wfree{font-size:.92em}}
+
+/* 地図を 歩く（2026-12-13）*/
+#world .wpa{position:absolute;width:auto;margin:0;transform:translate(-50%,-100%);z-index:4;pointer-events:none;animation:none;transition:none;filter:none}
+#world .wpa.fly{transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1)}
+#world .wpa img{display:block;height:100px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));animation:hop2 2.2s ease-in-out infinite}
+#world .wpa.walk img{animation:wwalk .32s ease-in-out infinite}
+#world .wpa.lf img{transform:scaleX(-1)}#world .wpa.lf.walk img{animation-name:wwalkl}
+@keyframes wwalk{50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes wwalkl{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-7px) rotate(4deg)}}
+#world .wpa::after{content:"";position:absolute;left:50%;bottom:-4px;width:56px;height:12px;margin-left:-28px;border-radius:50%;background:rgba(0,0,0,.25);z-index:-1}
+.wbub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.6);opacity:0;white-space:nowrap;background:#fffdf6;border:3px solid #ffc53d;border-radius:14px;padding:3px 10px;font-weight:900;font-size:.85em;color:var(--ink);transition:.2s;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.wbub.on{opacity:1;transform:translateX(-50%) scale(1)}
+.wis.near .disc{box-shadow:0 0 0 7px rgba(255,214,80,.75),0 0 34px 12px rgba(255,230,120,.8),0 8px 0 #b59a6a;transform:translateY(-4px)}
+.wis.near .nm{border:3px solid #ffc53d}
+.wpad{display:none}
+.wenter{display:none}
+@media (pointer:coarse){
+ .wpad{display:grid;position:fixed;left:12px;bottom:14px;z-index:35;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);gap:2px}
+ .wpad button{border-radius:14px;background:rgba(255,253,246,.92);box-shadow:0 4px 0 #cbbd9f,0 6px 12px rgba(0,0,0,.25);font-size:20px;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
+ .wpad button:active{transform:translateY(3px);box-shadow:0 1px 0 #cbbd9f}
+ .wpad [data-k=up]{grid-column:2;grid-row:1}.wpad [data-k=left]{grid-column:1;grid-row:2}.wpad [data-k=right]{grid-column:3;grid-row:2}.wpad [data-k=down]{grid-column:2;grid-row:3}
+ .wenter{display:block;position:fixed;right:14px;bottom:20px;z-index:35;max-width:52vw;background:linear-gradient(180deg,#ffd45c,#f59f1c);color:#5a2c00;font-weight:900;font-size:1.05em;border-radius:999px;padding:14px 20px;box-shadow:0 6px 0 #c26f08,0 10px 20px rgba(0,0,0,.3);animation:popin .25s ease-out;line-height:1.3}
+ .wenter[hidden]{display:none}
+ body.inworld #world{padding-bottom:190px}
+ body.inworld #tools{top:12px;bottom:auto}
+}
+@media (max-width:640px){#world .wpa img{height:72px}}
 </style>
 </head>
 <body>
@@ -7118,16 +7145,16 @@ function wPos(n, tall) {
   var jx = function (i) { return ((i * 37) % 7 - 3) * (tall ? 1.4 : 1.1); }, jy = function (i) { return ((i * 53) % 5 - 2) * (tall ? 5 : 0.8); };
   if (tall) {
     var H = wMapH(n);
-    for (i = 0; i < n; i++) { r = Math.floor(i / 2); P.push([(i % 2 ? 75 : 25) + jx(i) * 0.6, 100 * (112 + r * 198 + jy(i) + (i % 2 ? 34 : 0)) / H]); }
+    for (i = 0; i < n; i++) { r = Math.floor(i / 2); P.push([(i % 2 ? 75 : 25) + jx(i) * 0.6, 100 * (112 + r * 198 + jy(i) + (i % 2 ? 34 : 0)) * (H / (Math.ceil(n / 2) * 198 + 110)) / H]); }
     return P;
   }
   var rows = n <= 9 ? [Math.ceil(n / 3), Math.ceil((n - Math.ceil(n / 3)) / 2)] : [4, 3];
   rows.push(n - rows[0] - rows[1]);
-  var ys = [20, 50, 78], k = 0;
+  var ys = [18, 46, 73], k = 0;
   for (r = 0; r < 3; r++) for (j = 0; j < rows[r]; j++) { P.push([10 + 80 * (j + 0.5) / rows[r] + (r === 1 ? 6 : r === 2 ? -9 : 0) + jx(k), ys[r] + jy(k)]); k++; }
   return P;
 }
-function wMapH(n) { return Math.ceil(n / 2) * 198 + 110; }
+function wMapH(n) { var f = S && S.fs === 3 ? 1.25 : S && S.fs === 2 ? 1.12 : 1; return Math.round((Math.ceil(n / 2) * 198 + 110) * f); }
 function openWorld(g) {
   flying = false;
   curG = g; var w = W[g - 1], data = SW.G[g], lo = low(g);
@@ -7136,7 +7163,7 @@ function openWorld(g) {
   var n = w.islands.length, counts = w.islands.map(function (x, i) { return prog(g, i); }), lit = counts.filter(function (c) { return c >= 5; }).length;
   /* 「今」は 番号の 順では なく、この前 行った 島（まだ 光って いなければ つづきから）*/
   var last = S.last && typeof S.last[g] === 'number' && S.last[g] < n ? S.last[g] : -1, at = last >= 0 && counts[last] < 5 ? last : -1;
-  var tall = window.innerWidth < 640, P = wPos(n, tall), pi = last;
+  var tall = window.innerWidth < 860, P = wPos(n, tall), pi = last;
   var h = '<div class="wrap"><div class="wbar"><button class="btn sub" id="wBack">' + (lo ? '← みなと' : '← 港') + '</button><div class="ttl"><small>' + w.sub + '</small><h1>' + w.name + '</h1></div>';
   h += '<div class="wprog">' + (S.done[g] ? feImg(g, 34, false) : '') + '<span>' + (lo ? 'ひかりの はねの せいざ ' : 'ひかりの羽の 星座 ') + lit + ' ／ ' + n + '</span><span class="cst">' + counts.map(function (c) { return '<i class="' + (c >= 5 ? 'on' : '') + '"></i>'; }).join('') + '</span></div></div>';
   h += '<div class="wmap' + (tall ? ' tall' : '') + '" style="background-image:url(' + img('w' + g) + ')' + (tall ? ';height:' + wMapH(n) + 'px' : '') + '">';
@@ -7146,28 +7173,100 @@ function openWorld(g) {
     for (var k = 0; k < 5; k++) h += '<i class="' + (k < c ? 'on' : '') + '"></i>';
     h += '</span></button>';
   });
-  if (pi >= 0) h += '<img class="wpa" src="' + paSrc() + '" alt="' + paName() + '" style="left:' + P[pi][0] + '%;top:' + P[pi][1] + '%">';
+  h += '<div class="wpa" aria-hidden="true"><img src="' + paSrc() + '" alt=""><span class="wbub"></span></div>';
   h += '</div><div class="wgo">';
   if (lit >= n) h += '<p class="wall">' + (lo ? 'ぜんぶの しまが ひかったよ！ すきな しまを もう いちど できるよ。' : '全部の 島に 光が ともった！ 好きな 島を もう一度 できる。') + '</p><button class="hgo" id="toHub2">' + (lo ? 'みなとへ' : '港へ') + '</button>';
   else {
-    h += '<p class="wall wfree"><img src="' + paSrc() + '" alt="">' + (lo ? 'いきたい しまを えらぼう。どの しまからでも いけるよ。' : '行きたい 島を 選ぼう。どの 島からでも 行ける。') + '</p>';
+    var touch = WK.touch();
+    h += '<p class="wall wfree"><img src="' + paSrc() + '" alt="">' + (touch ? (lo ? 'したの やじるしで あるいて「はいる」。しまを おしても いけるよ。' : '下の 矢印で 歩いて「入る」。島を 押しても 行ける。') : (lo ? 'やじるしキーで あるいて、エンターで しまに はいろう。しまを おしても いけるよ。' : '矢印キーで 歩いて、Enterで 島に 入ろう。島を 押しても 行ける。')) + '</p>';
     if (at >= 0) h += '<button class="hgo" id="wGo">' + (lo ? '「' + w.islands[at] + '」の つづきへ ▶' : '「' + w.islands[at] + '」の 続きへ ▶') + '</button>';
   }
   h += '</div></div>';
+  h += '<div class="wpad" aria-label="' + (lo ? 'あいぼうを うごかす' : '相棒を 動かす') + '"><button data-k="up" aria-label="うえ">▲</button><button data-k="left" aria-label="ひだり">◀</button><button data-k="down" aria-label="した">▼</button><button data-k="right" aria-label="みぎ">▶</button></div><button class="wenter" id="wEnter" hidden>' + (lo ? 'はいる' : '入る') + '</button>';
   $('#world').innerHTML = h; show('world');
+  WK.start(g, last);
   $('#wBack').onclick = hub;
   if ($('#toHub2')) $('#toHub2').onclick = hub;
   if ($('#wGo')) $('#wGo').onclick = function () { goIsl(g, at); };
   $('#world').querySelectorAll('[data-isl]').forEach(function (el) { el.onclick = function () { goIsl(g, Number(el.getAttribute('data-isl'))); }; });
 }
-/* 相棒が その島へ ぴょんと 飛んでから 島の 画面を 開く */
+/* ---------- 地図を 歩く（2026-12-13 カワイさん「キャラをカーソルで動かして、エンターや入るボタンで入れたら楽しい」）----------
+   相棒の 足もとを 地図の 中の px で 持つ。矢印キー／画面の 矢印で 歩く。島に 近づくと 島が 光り、Enter・スペース・「入る」で 入る。
+   島を 押すと、相棒が そこまで 歩いてから 入る */
+var WK = {
+  g: 0, x: 0, y: 0, keys: {}, raf: 0, near: -1, busy: false, t: 0,
+  touch: function () { return !!(window.matchMedia && matchMedia('(pointer: coarse)').matches); },
+  map: function () { return $('#world .wmap'); },
+  isl: function (i) { return $('#world [data-isl="' + i + '"]'); },
+  /* 島の 丸の 真ん中（地図の 中の px）*/
+  spot: function (i) { var m = WK.map(), d = WK.isl(i) && WK.isl(i).querySelector('.disc'); if (!m || !d) return null; var a = m.getBoundingClientRect(), b = d.getBoundingClientRect(); return [b.left - a.left + b.width / 2, b.top - a.top + b.height / 2, b.width / 2]; },
+  start: function (g, last) {
+    WK.g = g; WK.keys = {}; WK.busy = false; WK.near = -1; cancelAnimationFrame(WK.raf); WK.raf = 0;
+    var m = WK.map(); if (!m) return;
+    var sp = last >= 0 ? WK.spot(last) : null;
+    if (sp) { WK.x = sp[0] + sp[2] + 26; WK.y = sp[1] + sp[2] + 6; } else { WK.x = m.clientWidth / 2; WK.y = m.clientHeight - 24; }
+    WK.clamp(); WK.draw(); WK.check();
+    $('#world').querySelectorAll('.wpad button').forEach(function (b) {
+      var k = b.getAttribute('data-k'), on = function (e) { e.preventDefault(); WK.keys[k] = true; WK.loop(); }, off = function () { WK.keys[k] = false; };
+      b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+    });
+    $('#wEnter').onclick = function () { if (WK.near >= 0) WK.enter(WK.near); };
+  },
+  clamp: function () { var m = WK.map(); if (!m) return; WK.x = Math.max(30, Math.min(m.clientWidth - 30, WK.x)); WK.y = Math.max(70, Math.min(m.clientHeight - 8, WK.y)); },
+  draw: function () { var pa = $('#world .wpa'); if (pa) { pa.style.left = WK.x + 'px'; pa.style.top = WK.y + 'px'; } },
+  on: function () { return $('#world').classList.contains('on') && !$('#ov').classList.contains('on') && !document.querySelector('.paov'); },
+  loop: function () {
+    if (WK.raf) return;
+    var prev = 0;
+    var step = function (ts) {
+      WK.raf = 0;
+      var k = WK.keys, dx = (k.right ? 1 : 0) - (k.left ? 1 : 0), dy = (k.down ? 1 : 0) - (k.up ? 1 : 0), pa = $('#world .wpa');
+      if ((!dx && !dy) || !WK.on() || WK.busy || !pa) { if (pa) pa.classList.remove('walk'); return; }
+      var dt = prev ? Math.min(50, ts - prev) : 16; prev = ts;
+      var v = 0.28 * dt / (dx && dy ? 1.414 : 1);
+      WK.x += dx * v; WK.y += dy * v; WK.clamp(); WK.draw();
+      pa.classList.add('walk'); if (dx) pa.classList.toggle('lf', dx < 0);
+      WK.check(); WK.follow();
+      WK.raf = requestAnimationFrame(step);
+    };
+    WK.raf = requestAnimationFrame(step);
+  },
+  /* 画面の 外へ 出そうなら そっと ついていく（自分で 動かしている ときだけ）*/
+  follow: function () { var pa = $('#world .wpa'); if (!pa) return; var r = pa.getBoundingClientRect(); if (r.top < 70) window.scrollBy(0, r.top - 70); else if (r.bottom > innerHeight - 110) window.scrollBy(0, r.bottom - innerHeight + 110); },
+  check: function () {
+    var n = $('#world').querySelectorAll('.wis').length, best = -1, bd = 1e9;
+    for (var i = 0; i < n; i++) { var sp = WK.spot(i); if (!sp) continue; var d = Math.hypot(WK.x - sp[0], WK.y - 30 - sp[1]); if (d < sp[2] + 62 && d < bd) { bd = d; best = i; } }
+    if (best === WK.near) return;
+    WK.near = best;
+    $('#world').querySelectorAll('.wis').forEach(function (e, i) { e.classList.toggle('near', i === best); });
+    var lo = low(WK.g), b = $('#world .wbub'), en = $('#wEnter');
+    if (b) { b.textContent = best >= 0 ? (WK.touch() ? (lo ? 'はいる？' : '入る？') : (lo ? 'エンターで はいる' : 'Enterで 入る')) : ''; b.classList.toggle('on', best >= 0); }
+    if (en) { en.hidden = best < 0; if (best >= 0) en.textContent = (lo ? '「' + W[WK.g - 1].islands[best] + '」に はいる' : '「' + W[WK.g - 1].islands[best] + '」に 入る'); }
+  },
+  enter: function (i) {
+    if (WK.busy) return; WK.busy = true; WK.keys = {};
+    var g = WK.g, el = WK.isl(i); visit(g, i);
+    if (el && el.querySelector('.fogc')) el.classList.add('clear');
+    setTimeout(function () { WK.busy = false; if ($('#world').classList.contains('on') && curG === g && !$('#ov').classList.contains('on')) islandOv(g, i); }, el && el.querySelector('.fogc') ? 380 : 120);
+  }
+};
+document.addEventListener('keydown', function (e) {
+  if (!WK.on()) return;
+  var m = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key];
+  if (m) { e.preventDefault(); WK.keys[m] = true; WK.loop(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && WK.near >= 0 && !(document.activeElement && /BUTTON|INPUT/.test(document.activeElement.tagName) && !document.activeElement.closest('.wpad'))) { e.preventDefault(); WK.enter(WK.near); }
+});
+document.addEventListener('keyup', function (e) { var m = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' }[e.key]; if (m) WK.keys[m] = false; });
+window.addEventListener('blur', function () { WK.keys = {}; });
+/* 島を 押す：相棒が そこまで 歩いてから 入る */
 function goIsl(g, i) {
-  if (flying) return;
-  var pa = $('#world .wpa'), el = $('#world [data-isl="' + i + '"]'); visit(g, i);
-  if (!pa || !el || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (pa.style.left === el.style.left && pa.style.top === el.style.top)) { islandOv(g, i); return; }
-  flying = true; pa.classList.add('fly'); pa.style.left = el.style.left; pa.style.top = el.style.top;
-  var fc = el.querySelector('.fogc'); if (fc) el.classList.add('clear');
-  setTimeout(function () { pa.classList.remove('fly'); flying = false; if ($('#world').classList.contains('on') && curG === g && !$('#ov').classList.contains('on')) islandOv(g, i); }, 620);
+  if (flying || WK.busy) return;
+  var pa = $('#world .wpa'), sp = WK.spot(i);
+  if (!pa || !sp || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { WK.g = g; WK.enter(i); return; }
+  flying = true; var tx = sp[0] + sp[2] + 26, ty = sp[1] + sp[2] + 6;
+  pa.classList.toggle('lf', tx < WK.x); pa.classList.add('fly', 'walk');
+  WK.x = tx; WK.y = ty; WK.clamp(); WK.draw();
+  setTimeout(function () { pa.classList.remove('fly', 'walk'); flying = false; WK.check(); WK.enter(i); }, 620);
 }
 /* 島へ 行く：雲が 晴れる。相棒は その島の そばに いる */
 function visit(g, i) { S.fog = S.fog || {}; S.last = S.last || {}; S.fog[g + '-' + i] = 1; S.last[g] = i; save(); }
@@ -7822,7 +7921,7 @@ document.addEventListener('keydown', function (e) {
 /* ---------- 文字の大きさ・全画面（右下に出しっぱなし）---------- */
 function toolLabels() { var lo = low(S.grade || 1); $('#btnSize').innerHTML = lo ? 'もじ<br>大小' : '文字<br>大小'; $('#btnFull').innerHTML = lo ? 'ぜん<br>がめん' : '全画面'; }
 function applyFs() { toolLabels(); document.body.classList.remove('fs2', 'fs3'); if (S.fs === 2) document.body.classList.add('fs2'); if (S.fs === 3) document.body.classList.add('fs3'); }
-$('#btnSize').onclick = function () { S.fs = (S.fs || 1) % 3 + 1; save(); applyFs(); toast((low(S.grade || 1) ? ['ふつう', 'おおきい', 'もっと おおきい'] : ['ふつう', '大きい', 'もっと大きい'])[S.fs - 1]); };
+$('#btnSize').onclick = function () { S.fs = (S.fs || 1) % 3 + 1; save(); applyFs(); if ($('#world').classList.contains('on') && !$('#ov').classList.contains('on')) openWorld(curG); toast((low(S.grade || 1) ? ['ふつう', 'おおきい', 'もっと おおきい'] : ['ふつう', '大きい', 'もっと大きい'])[S.fs - 1]); };
 $('#btnFull').onclick = function () {
   try {
     if (document.fullscreenElement) document.exitFullscreen();
