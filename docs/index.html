@@ -712,6 +712,20 @@ body.fs3 .hdock button{font-size:.8em;padding:8px 10px}body.fs3 .hw .gn{font-siz
 .hpa .hearts i,.hhero .hearts i{background:rgba(40,35,70,.38)}.hpa .hearts i.on,.hhero .hearts i.on{background:#ff5c8a}
 .hpa .hearts,.hhero .hearts{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
 @media (max-width:560px){.cerA .cped{margin-top:-30px}.scene .s-fe{right:3%;height:48%}}
+
+/* 辛口検品 2回目の 直し（2026-12-13）*/
+.hdock button{white-space:normal}
+@media (max-width:640px){.hdock{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hdock button{width:100%;padding:8px 4px;font-size:.82em}}
+@media (max-width:640px){body.fs3 .hdock{grid-template-columns:1fr 1fr}}
+.irib{white-space:normal;overflow:visible;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);transform:none;word-break:keep-all;line-height:1.3;text-align:left}
+@media (max-width:560px){body.inhub #hub{padding-top:60px}}
+body.inhub #tools{top:12px;bottom:auto}
+#tools button{font-size:13px!important}body.fs2 #tools button,body.fs3 #tools button{font-size:14px!important;width:64px;height:64px}
+body.inquiz #tools button{font-size:11px!important}body.fs3.inquiz #tools button{font-size:12px!important;width:52px;height:52px}
+@media (max-width:560px){#tools button{font-size:12px!important}}
+.qband .where{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:560px){.scene .s-fe{right:2%;height:72%;top:4%}.scene:has(.s-fe) .s-sora{left:40%}}
+.hpa .hearts i{width:22px;height:20px}
 </style>
 </head>
 <body>
@@ -6973,6 +6987,7 @@ function show(id) {
   if (typeof toolLabels === 'function' && S) toolLabels();
   ['welcome', 'hub', 'world', 'quiz'].forEach(function (k) { $('#' + k).classList.toggle('on', k === id); });
   document.body.classList.toggle('inquiz', id === 'quiz');
+  document.body.classList.toggle('inhub', id === 'hub');
   document.body.classList.toggle('inworld', id === 'world');
   window.scrollTo(0, 0);
 }
