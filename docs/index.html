@@ -7204,7 +7204,7 @@ var WK = {
     WK.g = g; WK.keys = {}; WK.busy = false; WK.near = -1; cancelAnimationFrame(WK.raf); WK.raf = 0;
     var m = WK.map(); if (!m) return;
     var sp = last >= 0 ? WK.spot(last) : null;
-    if (sp) { WK.x = sp[0] + sp[2] + 26; WK.y = sp[1] + sp[2] + 6; } else { WK.x = m.clientWidth / 2; WK.y = m.clientHeight - 24; }
+    if (sp) { WK.x = sp[0] + sp[2] + 44; WK.y = sp[1] + sp[2] * 0.6; } else { WK.x = m.clientWidth / 2; WK.y = m.clientHeight - 24; }
     WK.clamp(); WK.draw(); WK.check();
     $('#world').querySelectorAll('.wpad button').forEach(function (b) {
       var k = b.getAttribute('data-k'), on = function (e) { e.preventDefault(); WK.keys[k] = true; WK.loop(); }, off = function () { WK.keys[k] = false; };
@@ -7263,7 +7263,7 @@ function goIsl(g, i) {
   if (flying || WK.busy) return;
   var pa = $('#world .wpa'), sp = WK.spot(i);
   if (!pa || !sp || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { WK.g = g; WK.enter(i); return; }
-  flying = true; var tx = sp[0] + sp[2] + 26, ty = sp[1] + sp[2] + 6;
+  flying = true; var tx = sp[0] + sp[2] + 44, ty = sp[1] + sp[2] * 0.6;
   pa.classList.toggle('lf', tx < WK.x); pa.classList.add('fly', 'walk');
   WK.x = tx; WK.y = ty; WK.clamp(); WK.draw();
   setTimeout(function () { pa.classList.remove('fly', 'walk'); flying = false; WK.check(); WK.enter(i); }, 620);
