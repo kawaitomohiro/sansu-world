@@ -579,6 +579,38 @@ body.inquiz #backdrop::after{background:rgba(255,250,240,.38)}
 .hico{width:30px;height:30px;fill:none;stroke:#8a5a12;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.hhero{grid-template-columns:1fr}.hpaimg{height:150px}.hcur{min-height:250px;padding:16px 18px 18px}.hcur .tag{position:static;align-self:flex-start;margin-bottom:auto}.hcur .g{margin-top:14px}.hgo{font-size:1.25em;padding:12px 28px}.hws{grid-template-columns:repeat(3,1fr);row-gap:14px}.hw .c{width:74px;height:74px}.hdock button{min-width:0;flex:1 1 28%;font-size:.82em}}
 @media (prefers-reduced-motion:reduce){.hpaimg,.hgo{animation:none}}
+
+/* 世界の 地図＝大きな 地図だけ（2026-12-13 案A）*/
+.wprog{margin-left:auto;display:flex;align-items:center;gap:10px;background:rgba(10,20,50,.72);color:#fff;border-radius:999px;padding:7px 16px;font-weight:900;border:2px solid #ffe27a}
+.wprog .cst{display:flex;align-items:center;gap:3px;background:linear-gradient(#fff4,#fff4) center/100% 2px no-repeat}.wprog .cst i{width:16px;height:16px;background:rgba(255,255,255,.5);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}.wprog .cst i.on{width:20px;height:20px;background:#ffe27a;filter:drop-shadow(0 0 4px #ffe27a)}
+.wprog .pb{width:130px;height:12px;border-radius:7px;background:rgba(255,255,255,.25);overflow:hidden}.wprog .pb i{display:block;height:100%;background:linear-gradient(90deg,#ffe27a,#f5a314)}
+.wmap{position:relative;height:clamp(520px,68vh,680px);margin-top:14px;border-radius:26px;overflow:hidden;background:#334 center/cover;box-shadow:0 0 0 5px #fff,0 16px 34px rgba(0,0,0,.35)}
+.wmap.tall{height:auto}
+.wroad{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wroad path{fill:none;stroke:#fff8e0;stroke-width:9px;stroke-dasharray:2 16;stroke-linecap:round;opacity:.95;vector-effect:non-scaling-stroke;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.wis{position:absolute;transform:translate(-50%,-38%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:0;z-index:1}
+.wis .disc{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3ead2 70%);border:5px solid #fff;box-shadow:0 8px 0 #b59a6a,0 14px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.wis .disc svg{width:74%;height:74%}
+.wis .no{position:absolute;left:-10px;top:-8px;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--acc);color:var(--acc2);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:1em}
+.wis.lit .disc{background:radial-gradient(circle at 35% 30%,#fff7cf,#ffd45c 70%);box-shadow:0 0 30px 10px rgba(255,220,100,.65),0 8px 0 #c98a00}
+.wis.lit .no{background:#f5a314;border-color:#fff;color:#fff}
+.wis.now .disc{width:116px;height:116px;border-color:#ffc53d;animation:wpulse 1.6s ease-in-out infinite}
+.wis.fog .disc svg{opacity:.15}
+.wis .fogc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.4em;font-weight:900;color:#9aa6c8;background:radial-gradient(circle,#fff 40%,#e8ecf6);transition:opacity .5s}
+.wis.clear .fogc{opacity:0}
+.wis .nm{background:#fffdf6;border-radius:12px;padding:4px 12px;font-weight:900;font-size:.95em;box-shadow:0 3px 0 #d7c7a5;max-width:190px;text-align:center;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.wis.now .nm{font-size:1.1em;border:3px solid #ffc53d}
+.wis .st5{display:flex;gap:2px;background:rgba(10,20,50,.6);border-radius:999px;padding:3px 7px}
+.wis .st5 i{width:15px;height:15px;background:rgba(255,255,255,.45);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.wis .st5 i.on{background:#ffc42e}
+.wis:hover .disc{transform:translateY(-3px)}.wis:active .disc{transform:translateY(3px)}
+.wpa{position:absolute;width:110px;margin-left:-55px;margin-top:-178px;z-index:2;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));animation:hop2 2.2s ease-in-out infinite;transition:left .6s cubic-bezier(.4,0,.2,1),top .6s cubic-bezier(.4,0,.2,1)}
+.wpa.fly{animation:none}
+@keyframes wpulse{50%{box-shadow:0 0 0 14px rgba(255,197,61,.45),0 8px 0 #b59a6a}}
+.wgo{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px}
+.wall{background:rgba(255,253,246,.94);border-radius:16px;padding:10px 18px;font-weight:900;margin:0;text-align:center}
+@media (max-width:640px){.wprog{margin-left:0;width:100%;justify-content:center}.wis .disc{width:76px;height:76px}.wis.now .disc{width:92px;height:92px}.wis .nm{font-size:.85em;max-width:150px}.wpa{width:86px;margin-left:-43px;margin-top:-146px}.wis .no{width:28px;height:28px;font-size:.85em}}
+@media (prefers-reduced-motion:reduce){.wpa,.wis.now .disc{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -6948,53 +6980,52 @@ function gradeOv() {
 
 /* ---------- 世界（地図）---------- */
 var curG = 1;
+/* 世界の 地図（2026-12-13 カワイさん 案A）：大きな 地図に 島を 道で つなぐ。今の 島に 相棒。下の 一覧は なくした */
+function wPos(n, tall) {
+  var P = [];
+  for (var i = 0; i < n; i++) {
+    if (tall) P.push([i % 2 ? 72 : 28, 100 * (170 + i * 130) / (n * 130 + 200)]);
+    else P.push([8 + 84 * i / (n - 1), (i % 2 ? 30 : 70) + (i % 4 === 1 ? -4 : i % 4 === 2 ? 4 : 0)]);
+  }
+  return P;
+}
 function openWorld(g) {
   flying = false;
   curG = g; var w = W[g - 1], data = SW.G[g], lo = low(g);
   if (!data) { toast(lo ? 'この せかいは じゅんび ちゅうだよ' : 'この世界は 準備中です'); hub(); return; }
   setBack(g);
-  var counts = w.islands.map(function (x, i) { return prog(g, i); });
+  var n = w.islands.length, counts = w.islands.map(function (x, i) { return prog(g, i); }), lit = counts.filter(function (c) { return c >= 5; }).length;
+  var at = -1; for (var z = 0; z < n; z++) if (counts[z] < 5) { at = z; break; }
+  var tall = window.innerWidth < 640, P = wPos(n, tall), pi = at >= 0 ? at : n - 1;
   var h = '<div class="wrap"><div class="wbar"><button class="btn sub" id="wBack">' + (lo ? '← みなと' : '← 港') + '</button><div class="ttl"><small>' + w.sub + '</small><h1>' + w.name + '</h1></div>';
-  if (S.done[g]) h += feImg(g, 60, false, 'wfe');
-  var at = -1; for (var z = 0; z < counts.length; z++) if (counts[z] < 5) { at = z; break; }
-  h += '</div>';
-  if (at >= 0) h += '<div class="nextisl free">' + soraImg(soraStage()) + '<span>' + (lo ? 'どの しまから いく？ ' + paName() + 'が とんで いくよ。' : 'どの 島から 行く？ ' + paName() + 'が 飛んで 行く。') + '</span></div>';
-  else h += '<button class="nextisl done" id="toHub2">' + soraImg(soraStage()) + '<span>' + (lo ? 'ぜんぶの しまが ひかったよ！' : '全部の 島に 光が ともった！') + '</span><span class="go">' + (lo ? 'みなとへ' : '港へ') + '</span></button>';
-  h += '<div class="mapbox">' + mapSVG(w, counts, soraStage(), window.innerWidth < 600) + '</div><div class="islgrid">';
+  h += '<div class="wprog">' + (S.done[g] ? feImg(g, 34, false) : '') + '<span>' + (lo ? 'ひかりの はねの せいざ ' : 'ひかりの羽の 星座 ') + lit + ' ／ ' + n + '</span><span class="cst">' + counts.map(function (c) { return '<i class="' + (c >= 5 ? 'on' : '') + '"></i>'; }).join('') + '</span></div></div>';
+  h += '<div class="wmap' + (tall ? ' tall' : '') + '" style="background-image:url(' + img('w' + g) + ')' + (tall ? ';height:' + (n * 130 + 200) + 'px' : '') + '"><svg class="wroad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M' + P.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L') + '"/></svg>';
   w.islands.forEach(function (nm, i) {
-    var c = counts[i];
-    h += '<button class="islcard' + (c >= 5 ? ' full' : '') + (i === at ? ' cur' : '') + '" data-isl="' + i + '"><span class="top"><span class="no">' + (i + 1) + '</span><span class="nm">' + nm + '</span></span><span class="stars5">';
+    var c = counts[i], seen = c > 0 || (S.fog && S.fog[g + '-' + i]), st = c >= 5 ? 'lit' : i === at ? 'now' : seen ? 'seen' : 'fog';
+    h += '<button class="wis ' + st + '" data-isl="' + i + '" style="left:' + P[i][0] + '%;top:' + P[i][1] + '%" aria-label="' + (i + 1) + ' ' + nm + '"><span class="disc"><svg viewBox="-36 -46 72 66" aria-hidden="true">' + iconArt(g, i, 0, 0) + '</svg><span class="no">' + (c >= 5 ? '★' : i + 1) + '</span>' + (st === 'fog' ? '<span class="fogc">?</span>' : '') + '</span><span class="nm">' + nm + '</span><span class="st5">';
     for (var k = 0; k < 5; k++) h += '<i class="' + (k < c ? 'on' : '') + '"></i>';
     h += '</span></button>';
   });
-  h += '</div></div>';
+  h += '<img class="wpa" src="' + paSrc() + '" alt="' + paName() + '" style="left:' + P[pi][0] + '%;top:' + P[pi][1] + '%">';
+  h += '</div><div class="wgo">' + (at >= 0 ? '<button class="hgo" id="wGo">' + (at + 1) + ' ' + w.islands[at] + (lo ? 'へ いく ▶' : 'へ 行く ▶') + '</button>' : '<p class="wall">' + (lo ? 'ぜんぶの しまが ひかったよ！ すきな しまを もう いちど できるよ。' : '全部の 島に 光が ともった！ 好きな 島を もう一度 できる。') + '</p><button class="hgo" id="toHub2">' + (lo ? 'みなとへ' : '港へ') + '</button>') + '</div></div>';
   $('#world').innerHTML = h; show('world');
   $('#wBack').onclick = hub;
   if ($('#toHub2')) $('#toHub2').onclick = hub;
-  $('#world').querySelectorAll('[data-isl]').forEach(function (el) {
-    el.onclick = function () { if (flying) return; var i = Number(el.getAttribute('data-isl')); if (el.classList.contains('isl')) flyTo(g, i, el); else { visit(g, i); islandOv(g, i); } };
-    el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.onclick(); } };
-  });
+  if ($('#wGo')) $('#wGo').onclick = function () { goIsl(g, at); };
+  $('#world').querySelectorAll('[data-isl]').forEach(function (el) { el.onclick = function () { goIsl(g, Number(el.getAttribute('data-isl'))); }; });
+}
+/* 相棒が その島へ ぴょんと 飛んでから 島の 画面を 開く */
+function goIsl(g, i) {
+  if (flying) return;
+  var pa = $('#world .wpa'), el = $('#world [data-isl="' + i + '"]'); visit(g, i);
+  if (!pa || !el || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (pa.style.left === el.style.left && pa.style.top === el.style.top)) { islandOv(g, i); return; }
+  flying = true; pa.classList.add('fly'); pa.style.left = el.style.left; pa.style.top = el.style.top;
+  var fc = el.querySelector('.fogc'); if (fc) el.classList.add('clear');
+  setTimeout(function () { pa.classList.remove('fly'); flying = false; if ($('#world').classList.contains('on') && curG === g && !$('#ov').classList.contains('on')) islandOv(g, i); }, 620);
 }
 /* 島へ 行く：雲が 晴れる。相棒は その島の そばに いる */
 function visit(g, i) { S.fog = S.fog || {}; S.last = S.last || {}; S.fog[g + '-' + i] = 1; S.last[g] = i; save(); }
 var flying = false;
-function flyTo(g, i, el) {
-  if (flying) return;
-  var svg = el.ownerSVGElement, pa = svg && svg.querySelector('.sora-on-map');
-  var cl = el.querySelector('.cloud'); if (cl) cl.classList.add('clear');
-  visit(g, i);
-  if (!pa) { islandOv(g, i); return; }
-  var tall = svg.classList.contains('tall'), P = (tall ? POS_T : POS_W)[i], sp = soraSpot(P, tall ? 600 : 1200);
-  var x0 = Number(pa.getAttribute('x')), y0 = Number(pa.getAttribute('y')), x1 = sp[0], y1 = sp[1];
-  var red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now(), D = red ? 1 : 820;
-  flying = true; pa.style.transformBox = 'fill-box'; pa.style.transformOrigin = 'center'; pa.style.transform = x1 < x0 ? 'scaleX(-1)' : '';
-  (function step(now) {
-    var t = Math.min(1, (now - t0) / D), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    pa.setAttribute('x', (x0 + (x1 - x0) * e).toFixed(1)); pa.setAttribute('y', (y0 + (y1 - y0) * e - Math.sin(Math.PI * e) * 90).toFixed(1));
-    if (t < 1) requestAnimationFrame(step); else setTimeout(function () { pa.style.transform = ''; flying = false; if ($('#world').classList.contains('on') && curG === g && !$('#ov').classList.contains('on')) islandOv(g, i); }, red ? 0 : 250);
-  })(t0);
-}
 function islandOv(g, i) {
   /* 島の 画面＝すごろくの 道（2026-12-13 カワイさん 案A）。上に 世界の 絵、くねくね道に 石が 5つ、いまの 石に 相棒 */
   var w = W[g - 1], isl = SW.G[g][i], c = prog(g, i), lo = low(g), n = isl.courses.length, all = c >= n;
